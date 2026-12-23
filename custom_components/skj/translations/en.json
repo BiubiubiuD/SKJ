@@ -1,7 +1,31 @@
 {
   "config": {
-    "step": {"user": {"title": "Select your SKJ device", "description": "Only devices seen by a connectable Bluetooth adapter are listed. Select your own device explicitly. This integration only subscribes to status notifications.", "data": {"address": "Device"}}},
-    "error": {"device_not_found": "The selected device is no longer discoverable."},
-    "abort": {"no_devices_found": "No matching SKJ Bluetooth device found. Check Bluetooth and retry.", "already_configured": "This device is already configured."}
+    "step": {
+      "user": {
+        "title": "Select your SKJ device",
+        "description": "Select your own device explicitly. Read-only initially; known controls can be enabled later.",
+        "data": {
+          "address": "Device"
+        }
+      }
+    },
+    "error": {
+      "device_not_found": "The selected device is no longer discoverable."
+    },
+    "abort": {
+      "no_devices_found": "No matching SKJ Bluetooth device found. Check Bluetooth and retry.",
+      "already_configured": "This device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Control options",
+        "description": "Read-only by default. On-site actions still need a temporary commissioning window and occupancy checks. Do not operate unattended.",
+        "data": {
+          "enable_controls": "Enable known controls (on-site verification)"
+        }
+      }
+    }
   }
 }

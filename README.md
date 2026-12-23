@@ -10,4 +10,4 @@ Android SDK 35、Gradle 8.x/9.x（需兼容 AGP 8.13.2）、Java 17 或兼容 JD
 详见 [协议与测试范围](docs/PROTOCOL.md)。
 
 ## Home Assistant
-另附独立本地只读自定义集成，见 [安装及验证说明](docs/HOME_ASSISTANT.md)；没有控制服务，尚需真实 HA 与 BLE 代理环境验收。
+另附独立本地自定义集成（默认只读，可显式开启已知控制），见 [安装及验证说明](docs/HOME_ASSISTANT.md)；没有原始指令服务，现场调试动作带入座状态与临时窗口门槛，尚需真实 HA 与 BLE 代理环境验收。

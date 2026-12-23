@@ -1,7 +1,31 @@
 {
   "config": {
-    "step": {"user": {"title": "选择自己的 SKJ 马桶", "description": "只列出可连接蓝牙适配器已发现的候选设备。请明确选择自己的设备。本集成只订阅状态。", "data": {"address": "设备"}}},
-    "error": {"device_not_found": "当前找不到该设备，请重新选择。"},
-    "abort": {"no_devices_found": "无匹配的 SKJ 蓝牙设备。请检查蓝牙后重试。", "already_configured": "设备已配置。"}
+    "step": {
+      "user": {
+        "title": "选择自己的 SKJ 马桶",
+        "description": "请明确选择自己的设备。默认仅订阅状态，可事后开启已知控制。",
+        "data": {
+          "address": "设备"
+        }
+      }
+    },
+    "error": {
+      "device_not_found": "当前找不到该设备，请重新选择。"
+    },
+    "abort": {
+      "no_devices_found": "无匹配的 SKJ 蓝牙设备。请检查蓝牙后重试。",
+      "already_configured": "设备已配置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "控制选项",
+        "description": "默认只读。开启后，现场动作仍需临时调试窗口并检查入座状态。请勿无人操作。",
+        "data": {
+          "enable_controls": "开启已知类型控制（现场验证）"
+        }
+      }
+    }
   }
 }

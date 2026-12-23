@@ -6,13 +6,14 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.components import bluetooth
 from homeassistant.const import CONF_ADDRESS
+from homeassistant.core import callback
 
-from .const import DOMAIN
+from .const import CONF_ENABLE_CONTROLS, DOMAIN
 from .discovery import compatible, valid_address
 
 
 class SkjConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """No auto-connect; user chooses one currently advertised device."""
+    """No auto-connect before config; user chooses one currently advertised device."""
 
     VERSION = 1
 
@@ -39,4 +40,25 @@ class SkjConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=vol.Schema({vol.Required(CONF_ADDRESS): vol.In(candidates)}),
             errors=errors,
+        )
+
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return SkjOptionsFlow()
+
+
+class SkjOptionsFlow(config_entries.OptionsFlow):
+    """Control is opt-in; reload disarms and clears pending state."""
+
+    async def async_step_init(self, user_input=None):
+        if user_input is not None:
+            return self.async_create_entry(title="", data=user_input)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema({
+                vol.Required(CONF_ENABLE_CONTROLS,
+                    default=self.config_entry.options.get(CONF_ENABLE_CONTROLS, False)): bool,
+            }),
         )
