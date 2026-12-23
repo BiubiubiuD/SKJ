@@ -1,0 +1,19 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+}
+
+android {
+    namespace 'local.skj'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'local.skj'
+        minSdk 33
+        targetSdk 35
+        versionCode 2
+        versionName '0.2.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
